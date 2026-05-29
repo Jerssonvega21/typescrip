@@ -1,0 +1,372 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                    REFERENCIA RÁPIDA: TYPESCRIPT SYNTAX                        ║
+║                         Copiar y Pegar - Guía Práctica                         ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                          TIPOS Y VARIABLES                                    ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+// Tipos primitivos
+const nombre: string = "Juan";
+const edad: number = 25;
+const activo: boolean = true;
+const nada: null = null;
+const sin_valor: undefined = undefined;
+
+// Arreglos
+const numeros: number[] = [1, 2, 3];
+const nombres: Array<string> = ["a", "b"];
+const datos: (string | number)[] = ["a", 1, "b"];  // Union types en arreglos
+
+// Union Types (OR)
+let valor: string | number;
+valor = "texto";  ✓
+valor = 42;       ✓
+valor = true;     ✗ Error
+
+// Literal Types (valores específicos)
+let direccion: "arriba" | "abajo" | "izquierda" | "derecha";
+direccion = "arriba";  ✓
+direccion = "diagonal";  ✗ Error
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                            INTERFACES                                         ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+// Interfaz básica
+interface Usuario {
+  nombre: string;
+  edad: number;
+}
+
+// Interfaz con propiedades opcionales
+interface Perfil {
+  nombre: string;
+  bio?: string;        // Opcional
+  followers?: number;
+}
+
+// Interfaz con tipos complejos
+interface Empleado {
+  id: number;
+  nombre: string;
+  email: string;
+  habilidades: string[];
+  salario: number;
+  activo: boolean;
+}
+
+// Interfaz que extiende otra
+interface Admin extends Empleado {
+  permisos: string[];
+  departamento: string;
+}
+
+// Interfaz para función
+interface Calculadora {
+  sumar(a: number, b: number): number;
+  restar(a: number, b: number): number;
+}
+
+// Usar interfaz
+const usuario: Usuario = {
+  nombre: "Juan",
+  edad: 30
+};
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                            FUNCIONES                                          ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+// Función básica
+function saludar(nombre: string): string {
+  return `Hola ${nombre}`;
+}
+
+// Función con múltiples parámetros
+function sumar(a: number, b: number): number {
+  return a + b;
+}
+
+// Función que no retorna nada (void)
+function mostrar(mensaje: string): void {
+  console.log(mensaje);
+}
+
+// Función con parámetros opcionales
+function presentarse(nombre: string, apellido?: string): string {
+  if (apellido) {
+    return `${nombre} ${apellido}`;
+  }
+  return nombre;
+}
+
+// Función con parámetros por defecto
+function saludo(nombre: string = "Anónimo"): string {
+  return `Hola ${nombre}`;
+}
+
+// Función con múltiples tipos de retorno
+function procesar(valor: string | number): string | number {
+  if (typeof valor === "string") {
+    return valor.toUpperCase();
+  }
+  return valor * 2;
+}
+
+// Función flecha (arrow function)
+const multiplicar = (a: number, b: number): number => a * b;
+
+// Función flecha sin tipo (less common)
+const restar = (a: number, b: number) => a - b;
+
+// Función que retorna undefined implícito
+function condicional(x: number): void {
+  if (x > 0) console.log("Positivo");
+}
+
+// Función genérica
+function obtenerPrimero<T>(arr: T[]): T | undefined {
+  return arr[0];
+}
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                            ARREGLOS - MÉTODOS                                 ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+const numeros = [1, 2, 3, 4, 5];
+
+// MAP - Transforma cada elemento
+const dobles = numeros.map((n: number): number => n * 2);
+// Resultado: [2, 4, 6, 8, 10]
+
+// FILTER - Selecciona elementos que cumplen condición
+const pares = numeros.filter((n: number): boolean => n % 2 === 0);
+// Resultado: [2, 4]
+
+// REDUCE - Combina elementos en uno
+const suma = numeros.reduce((total: number, n: number): number => total + n, 0);
+// Resultado: 15
+
+// FOREACH - Itera (no retorna arreglo)
+numeros.forEach((n: number): void => console.log(n));
+
+// FIND - Encuentra primer elemento
+const primero = numeros.find((n: number): boolean => n > 2);
+// Resultado: 3
+
+// SOME - ¿Alguno cumple?
+const hayMayor = numeros.some((n: number): boolean => n > 4);
+// Resultado: true
+
+// EVERY - ¿Todos cumplen?
+const todosMayores = numeros.every((n: number): boolean => n > 0);
+// Resultado: true
+
+// INCLUDES - ¿Contiene el elemento?
+const tiene3 = numeros.includes(3);
+// Resultado: true
+
+// SORT - Ordena el arreglo
+const ordenado = numeros.sort((a: number, b: number): number => a - b);
+// Resultado: [1, 2, 3, 4, 5]
+
+// REVERSE - Invierte el orden
+const invertido = numeros.reverse();
+// Resultado: [5, 4, 3, 2, 1]
+
+// JOIN - Convierte a string
+const texto = numeros.join(", ");
+// Resultado: "1, 2, 3, 4, 5"
+
+// SLICE - Obtiene parte del arreglo
+const parte = numeros.slice(1, 3);
+// Resultado: [2, 3]
+
+// CONCAT - Combina arreglos
+const combinado = numeros.concat([6, 7]);
+// Resultado: [1, 2, 3, 4, 5, 6, 7]
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                        PATRONES COMUNES                                       ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+// Filtrar y mapear
+interface Producto {
+  nombre: string;
+  precio: number;
+  disponible: boolean;
+}
+
+const productos: Producto[] = [
+  { nombre: "Laptop", precio: 1000, disponible: true },
+  { nombre: "Mouse", precio: 25, disponible: false },
+  { nombre: "Teclado", precio: 75, disponible: true }
+];
+
+// Solo disponibles, sin precio > 500
+const productosValidos = productos
+  .filter((p: Producto): boolean => p.disponible && p.precio < 500)
+  .map((p: Producto): string => p.nombre);
+// Resultado: ["Teclado"]
+
+// Agrupar por condición
+const caros = productos.filter((p: Producto): boolean => p.precio > 50);
+const baratos = productos.filter((p: Producto): boolean => p.precio <= 50);
+
+// Encontrar total de precios
+const totalPrecios = productos.reduce((suma: number, p: Producto): number => {
+  return suma + p.precio;
+}, 0);
+// Resultado: 1100
+
+// Verificar si todos están disponibles
+const todosDisponibles = productos.every((p: Producto): boolean => p.disponible);
+// Resultado: false
+
+// Verificar si alguno está disponible
+const algunoDisponible = productos.some((p: Producto): boolean => p.disponible);
+// Resultado: true
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                        STRINGS Y NÚMEROS                                      ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+// Strings
+const nombre = "juan";
+const mayuscula = nombre.toUpperCase();      // "JUAN"
+const minuscula = "JUAN".toLowerCase();      // "juan"
+const longitud = nombre.length;              // 4
+const caracter = nombre[0];                  // "j"
+const contiene = nombre.includes("a");       // true
+const empieza = nombre.startsWith("j");      // true
+const termina = nombre.endsWith("n");        // true
+const substring = nombre.substring(0, 2);   // "ju"
+const reemplazo = nombre.replace("a", "o"); // "juan"
+const repetido = nombre.repeat(3);           // "juanjuanjuan"
+const dividido = "a,b,c".split(",");         // ["a", "b", "c"]
+const template = `Hola ${nombre}`;           // "Hola juan"
+
+// Números
+const numero = 3.14159;
+const redondeado = Math.round(numero);       // 3
+const pisoAnterior = Math.floor(numero);     // 3
+const techoPosterior = Math.ceil(numero);    // 4
+const absoluto = Math.abs(-5);               // 5
+const potencia = Math.pow(2, 3);             // 8
+const raiz = Math.sqrt(16);                  // 4
+const maximo = Math.max(1, 5, 3);            // 5
+const minimo = Math.min(1, 5, 3);            // 1
+const cadena = numero.toString();            // "3.14159"
+const fijo = numero.toFixed(2);              // "3.14"
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                         CONTROL DE FLUJO                                      ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+// If
+if (edad > 18) {
+  console.log("Es mayor de edad");
+} else {
+  console.log("Es menor de edad");
+}
+
+// If ternario
+const mensaje = edad > 18 ? "Mayor" : "Menor";
+
+// Switch
+switch (dia) {
+  case 1:
+    console.log("Lunes");
+    break;
+  case 2:
+    console.log("Martes");
+    break;
+  default:
+    console.log("Otro día");
+}
+
+// For
+for (let i: number = 0; i < 5; i++) {
+  console.log(i);
+}
+
+// While
+let contador: number = 0;
+while (contador < 5) {
+  console.log(contador);
+  contador++;
+}
+
+// For...of (para arreglos)
+for (const numero of numeros) {
+  console.log(numero);
+}
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                        OPERADORES                                             ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+// Aritméticos
+const suma = 5 + 3;          // 8
+const resta = 5 - 3;         // 2
+const multiplicacion = 5 * 3;  // 15
+const division = 6 / 3;      // 2
+const modulo = 5 % 3;        // 2
+const potencia = 2 ** 3;     // 8
+
+// Comparación
+const igual = 5 === 5;       // true (estricto)
+const noIgual = 5 !== 5;     // false
+const mayor = 5 > 3;         // true
+const menor = 5 < 3;         // false
+const mayorIgual = 5 >= 5;   // true
+const menorIgual = 5 <= 5;   // true
+
+// Lógicos
+const y = true && false;     // false (AND)
+const o = true || false;     // true (OR)
+const no = !true;            // false (NOT)
+
+// Incremento/Decremento
+let x = 5;
+x++;  // 6
+x--;  // 5
+x += 3;  // 8
+x -= 2;  // 6
+x *= 2;  // 12
+x /= 3;  // 4
+
+// Typeof
+const tipo = typeof "texto";  // "string"
+const tipo2 = typeof 42;       // "number"
+
+
+╔════════════════════════════════════════════════════════════════════════════════╗
+║  ERRORES COMUNES Y SOLUCIONES:                                                 ║
+║                                                                                 ║
+║  ❌ const edad: number = "25";                                                 ║
+║  ✓ const edad: number = 25;                                                    ║
+║                                                                                 ║
+║  ❌ const nombres: string[] = [1, 2, 3];                                       ║
+║  ✓ const nombres: number[] = [1, 2, 3];                                       ║
+║                                                                                 ║
+║  ❌ function sumar(a, b) { return a + b; }                                     ║
+║  ✓ function sumar(a: number, b: number): number { return a + b; }             ║
+║                                                                                 ║
+║  ❌ interface User { name }                                                     ║
+║  ✓ interface User { name: string; }                                            ║
+║                                                                                 ║
+║  ❌ const dato: string | number = "5";                                         ║
+║     const resultado = dato.toUpperCase();  // Error si es número              ║
+║  ✓ Check typeof antes de usar métodos específicos                             ║
+║                                                                                 ║
+╚════════════════════════════════════════════════════════════════════════════════╝

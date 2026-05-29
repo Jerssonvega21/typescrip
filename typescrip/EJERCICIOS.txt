@@ -1,0 +1,238 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                      EJERCICIOS PRÁCTICOS: TYPESCRIPT                          ║
+║                      Aprende haciendo, no solo leyendo                         ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+┌─ EJERCICIO 1: Tipos Básicos ─────────────────────────────────────────────────┐
+│                                                                               │
+│ OBJETIVO: Practicar con tipos primitivos                                    │
+│                                                                               │
+│ TODO: Declara variables con los siguientes tipos:                           │
+│                                                                               │
+│ 1. Una variable 'nombre' de tipo string con tu nombre                       │
+│ 2. Una variable 'edad' de tipo number con tu edad                          │
+│ 3. Una variable 'esEstudiante' de tipo boolean                             │
+│ 4. Un arreglo 'notas' de tipo number[] con 5 notas                         │
+│ 5. Una variable 'indefinida' de tipo undefined                             │
+│                                                                               │
+│ CÓDIGO DE INICIO:                                                            │
+│ ─────────────────────────────────────────────────────────────────────────   │
+│ // Tu código aquí                                                            │
+│ const nombre: string = "";                                                   │
+│ const edad: number = 0;                                                      │
+│ // ... etc                                                                   │
+│ ─────────────────────────────────────────────────────────────────────────   │
+│                                                                               │
+│ SOLUCIÓN:                                                                    │
+│ ─────────────────────────────────────────────────────────────────────────   │
+│ const nombre: string = "Juan";                                               │
+│ const edad: number = 25;                                                     │
+│ const esEstudiante: boolean = true;                                          │
+│ const notas: number[] = [85, 90, 88, 92, 87];                               │
+│ const indefinida: undefined = undefined;                                     │
+│ ─────────────────────────────────────────────────────────────────────────   │
+│                                                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+┌─ EJERCICIO 2: Funciones Simples ─────────────────────────────────────────────┐
+│                                                                               │
+│ OBJETIVO: Crear funciones con parámetros y retornos tipados                │
+│                                                                               │
+│ TODO: Crea las siguientes funciones:                                        │
+│                                                                               │
+│ 1. function multiplicar(a: number, b: number): number                       │
+│    → Retorna el producto de a por b                                         │
+│                                                                               │
+│ 2. function convertirMayusculas(texto: string): string                      │
+│    → Retorna el texto en mayúsculas                                         │
+│                                                                               │
+│ 3. function esPositivo(numero: number): boolean                             │
+│    → Retorna true si el número es positivo, false si no                    │
+│                                                                               │
+│ 4. function repetir(texto: string, veces: number): string                   │
+│    → Retorna el texto repetido 'veces' veces                               │
+│                                                                               │
+│ SOLUCIÓN PARA #1:                                                            │
+│ ─────────────────────────────────────────────────────────────────────────   │
+│ function multiplicar(a: number, b: number): number {                        │
+│   return a * b;                                                              │
+│ }                                                                             │
+│ ─────────────────────────────────────────────────────────────────────────   │
+│                                                                               │
+│ SOLUCIÓN PARA #4:                                                            │
+│ ─────────────────────────────────────────────────────────────────────────   │
+│ function repetir(texto: string, veces: number): string {                    │
+│   return texto.repeat(veces);                                                │
+│ }                                                                             │
+│ ─────────────────────────────────────────────────────────────────────────   │
+│                                                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+┌─ EJERCICIO 3: Interfaces ────────────────────────────────────────────────────┐
+│                                                                               │
+│ OBJETIVO: Crear interfaces para estructurar datos                           │
+│                                                                               │
+│ TODO: Crea una interfaz llamada 'Libro' con:                                │
+│                                                                               │
+│  - titulo (string, obligatorio)                                             │
+│  - autor (string, obligatorio)                                              │
+│  - año (number, obligatorio)                                                │
+│  - páginas (number, obligatorio)                                            │
+│  - disponible (boolean, opcional)                                           │
+│                                                                               │
+│ Luego crea 3 objetos de tipo Libro                                          │
+│                                                                               │
+│ SOLUCIÓN:                                                                    │
+│ ─────────────────────────────────────────────────────────────────────────   │
+│ interface Libro {                                                            │
+│   titulo: string;                                                            │
+│   autor: string;                                                             │
+│   año: number;                                                               │
+│   páginas: number;                                                           │
+│   disponible?: boolean;                                                      │
+│ }                                                                             │
+│                                                                               │
+│ const libro1: Libro = {                                                      │
+│   titulo: "Cien años de soledad",                                            │
+│   autor: "García Márquez",                                                   │
+│   año: 1967,                                                                 │
+│   páginas: 417,                                                              │
+│   disponible: true                                                           │
+│ };                                                                            │
+│ ─────────────────────────────────────────────────────────────────────────   │
+│                                                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+┌─ EJERCICIO 4: Arreglos y Métodos ────────────────────────────────────────────┐
+│                                                                               │
+│ OBJETIVO: Usar map, filter, reduce con tipos                               │
+│                                                                               │
+│ TODO: Tienes este arreglo:                                                  │
+│                                                                               │
+│ const numeros: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];                 │
+│                                                                               │
+│ 1. Usa map() para crear un arreglo con cada número multiplicado por 2      │
+│ 2. Usa filter() para obtener solo los números pares                        │
+│ 3. Usa reduce() para sumar todos los números                               │
+│ 4. Usa find() para encontrar el primer número mayor que 5                  │
+│                                                                               │
+│ SOLUCIÓN:                                                                    │
+│ ─────────────────────────────────────────────────────────────────────────   │
+│ // 1. Map
+│ const doubles = numeros.map((n: number): number => n * 2);                │
+│ // Resultado: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]                        │
+│                                                                               │
+│ // 2. Filter                                                                │
+│ const pares = numeros.filter((n: number): boolean => n % 2 === 0);        │
+│ // Resultado: [2, 4, 6, 8, 10]                                             │
+│                                                                               │
+│ // 3. Reduce                                                                │
+│ const suma = numeros.reduce((total: number, n: number): number => {       │
+│   return total + n;                                                          │
+│ }, 0);                                                                       │
+│ // Resultado: 55                                                             │
+│                                                                               │
+│ // 4. Find                                                                  │
+│ const primero = numeros.find((n: number): boolean => n > 5);              │
+│ // Resultado: 6                                                              │
+│ ─────────────────────────────────────────────────────────────────────────   │
+│                                                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+┌─ EJERCICIO 5: Proyecto Integrador ───────────────────────────────────────────┐
+│                                                                               │
+│ OBJETIVO: Combinar interfaces, funciones y arreglos                         │
+│                                                                               │
+│ TODO: Crea un sistema de películas con:                                     │
+│                                                                               │
+│ 1. Interfaz Película con:                                                   │
+│    - titulo (string)                                                         │
+│    - director (string)                                                       │
+│    - año (number)                                                            │
+│    - calificación (number, 0-10)                                            │
+│                                                                               │
+│ 2. Función agregarPelícula(pelis: Película[], peli: Película): Película[]   │
+│    - Agrega una película al arreglo                                          │
+│    - Retorna el arreglo actualizado                                          │
+│                                                                               │
+│ 3. Función obtenerMejores(pelis: Película[], minimo: number): Película[]    │
+│    - Retorna películas con calificación >= minimo                           │
+│                                                                               │
+│ 4. Función calcularPromedioCalificacion(pelis: Película[]): number          │
+│    - Retorna el promedio de calificaciones                                  │
+│                                                                               │
+│ 5. Función listarPelículas(pelis: Película[]): void                         │
+│    - Imprime cada película con su información                               │
+│                                                                               │
+│ PISTA DE SOLUCIÓN:                                                           │
+│ ─────────────────────────────────────────────────────────────────────────   │
+│ interface Película {                                                         │
+│   titulo: string;                                                            │
+│   director: string;                                                          │
+│   año: number;                                                               │
+│   calificación: number;                                                      │
+│ }                                                                             │
+│                                                                               │
+│ function obtenerMejores(                                                     │
+│   pelis: Película[],                                                         │
+│   minimo: number                                                             │
+│ ): Película[] {                                                              │
+│   return pelis.filter(                                                       │
+│     (p: Película): boolean => p.calificación >= minimo                      │
+│   );                                                                          │
+│ }                                                                             │
+│                                                                               │
+│ function calcularPromedioCalificacion(pelis: Película[]): number {         │
+│   const suma = pelis.reduce((total: number, p: Película): number => {      │
+│     return total + p.calificación;                                           │
+│   }, 0);                                                                      │
+│   return suma / pelis.length;                                                │
+│ }                                                                             │
+│ ─────────────────────────────────────────────────────────────────────────   │
+│                                                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+┌─ RETOS ADICIONALES ──────────────────────────────────────────────────────────┐
+│                                                                               │
+│ Si ya completaste los ejercicios, intenta estos desafíos:                   │
+│                                                                               │
+│ RETO 1: Validación de tipos                                                 │
+│  → Crea una función que valide que un email tenga formato correcto          │
+│  → function validarEmail(email: string): boolean                            │
+│                                                                               │
+│ RETO 2: Conversión de datos                                                 │
+│  → Crea una función que convierta un arreglo de strings a números           │
+│  → function stringANumeros(strings: string[]): number[]                     │
+│                                                                               │
+│ RETO 3: Ordenamiento                                                         │
+│  → Ordena un arreglo de películas por calificación (de mayor a menor)      │
+│  → Pista: usa .sort((a, b) => b.calificación - a.calificación)            │
+│                                                                               │
+│ RETO 4: Búsqueda avanzada                                                   │
+│  → Busca películas de un director específico                                │
+│  → function buscarPorDirector(pelis: Película[], director: string)         │
+│                                                                               │
+│ RETO 5: Tipo Union                                                           │
+│  → Crea una función que acepte string | number y lo procese                 │
+│  → function procesar(valor: string | number): string                        │
+│                                                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+╔════════════════════════════════════════════════════════════════════════════════╗
+║  TIPS PARA RESOLVER EJERCICIOS:                                                ║
+║                                                                                 ║
+║  1. Lee la descripción con cuidado                                             ║
+║  2. Identifica qué tipos necesita cada variable/parámetro                      ║
+║  3. Piensa en qué retorna la función                                           ║
+║  4. Prueba tu código compilando con TypeScript                                 ║
+║  5. Si hay error, lee el mensaje: te dice exactamente qué está mal             ║
+║  6. Usa el autocompletado del editor para explorar métodos                     ║
+║                                                                                 ║
+║  ¡Recuerda: Los errores en TypeScript te ayudan a escribir mejor código!       ║
+╚════════════════════════════════════════════════════════════════════════════════╝

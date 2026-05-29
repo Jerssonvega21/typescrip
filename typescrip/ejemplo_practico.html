@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo TypeScript - Gestión de Estudiantes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: inline-block;
+        }
+        
+        .student-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+        
+        .student-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .student-info {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .student-info strong {
+            color: #667eea;
+        }
+        
+        .average-high {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .average-low {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .status-active {
+            color: #27ae60;
+        }
+        
+        .status-inactive {
+            color: #e74c3c;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            border: 2px solid #667eea;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .button-group {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background: #667eea;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        button.secondary {
+            background: #6c757d;
+        }
+        
+        button.secondary:hover {
+            background: #5a6268;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-top: 2px solid #eee;
+            color: #666;
+            font-size: 13px;
+        }
+        
+        @media (max-width: 600px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Sistema de Gestión de Estudiantes</h1>
+            <p>Ejemplo Práctico de TypeScript - Interfaces, Funciones y Arreglos</p>
+        </div>
+        
+        <div class="content">
+            <div class="button-group">
+                <button onclick="mostrarTodos()">Ver Todos</button>
+                <button onclick="mostrarAltosDesempenio()">Promedio ≥ 85</button>
+                <button onclick="mostrarMejor()">Mejor Estudiante</button>
+                <button onclick="mostrarEstadisticas()">Estadísticas</button>
+                <button class="secondary" onclick="mostrarCodigo()">Ver Código</button>
+            </div>
+            
+            <div id="output">
+                <p style="color: #999;">Selecciona un botón arriba para ver los resultados...</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Creado con TypeScript • Materia: Lenguajes Compilados</p>
+            <p>Integrantes: Mateo Diaz, Bryan Llanos, Alejandro Rivera, Yerson Vega</p>
+        </div>
+    </div>
+    
+    <script>
+        // Datos (simulando la interfaz Estudiante)
+        const estudiantes = [
+            {
+                nombre: "Juan García",
+                edad: 20,
+                calificaciones: [85, 90, 88],
+                activo: true
+            },
+            {
+                nombre: "María López",
+                edad: 21,
+                calificaciones: [92, 95, 90],
+                activo: true
+            },
+            {
+                nombre: "Carlos Rodríguez",
+                edad: 22,
+                calificaciones: [78, 82, 80],
+                activo: false
+            },
+            {
+                nombre: "Ana Martínez",
+                edad: 20,
+                calificaciones: [88, 91, 89],
+                activo: true
+            }
+        ];
+        
+        // Funciones (traducidas a JavaScript de TypeScript)
+        function calcularPromedio(calificaciones) {
+            const suma = calificaciones.reduce((a, b) => a + b, 0);
+            return (suma / calificaciones.length).toFixed(2);
+        }
+        
+        function obtenerEstudiantesPorPromedio(lista, minimoPromedio) {
+            return lista.filter(estudiante => {
+                const promedio = parseFloat(calcularPromedio(estudiante.calificaciones));
+                return promedio >= minimoPromedio;
+            });
+        }
+        
+        function obtenerMejorEstudiante(lista) {
+            let mejor = null;
+            let mejorPromedio = 0;
+            
+            lista.forEach(estudiante => {
+                const promedio = parseFloat(calcularPromedio(estudiante.calificaciones));
+                if (promedio > mejorPromedio) {
+                    mejorPromedio = promedio;
+                    mejor = estudiante;
+                }
+            });
+            
+            return mejor;
+        }
+        
+        function crearTarjetaEstudiante(estudiante, numero) {
+            const promedio = calcularPromedio(estudiante.calificaciones);
+            const estado = estudiante.activo ? 
+                `<span class="status-active">Activo</span>` : 
+                `<span class="status-inactive">Inactivo</span>`;
+            const clasePromedio = promedio >= 85 ? 'average-high' : 'average-low';
+            
+            return `
+                <div class="student-card">
+                    <div class="student-name">${numero}. ${estudiante.nombre}</div>
+                    <div class="student-info">
+                        <div><strong>Edad:</strong> ${estudiante.edad}</div>
+                        <div><strong>Calificaciones:</strong> ${estudiante.calificaciones.join(", ")}</div>
+                        <div><strong>Promedio:</strong> <span class="${clasePromedio}">${promedio}</span></div>
+                        <div><strong>Estado:</strong> ${estado}</div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function mostrarTodos() {
+            let html = '<h2 class="section-title">📋 Listado Completo de Estudiantes</h2>';
+            estudiantes.forEach((est, index) => {
+                html += crearTarjetaEstudiante(est, index + 1);
+            });
+            document.getElementById('output').innerHTML = html;
+        }
+        
+        function mostrarAltosDesempenio() {
+            const estudiantes_altos = obtenerEstudiantesPorPromedio(estudiantes, 85);
+            let html = '<h2 class="section-title">⭐ Estudiantes con Promedio ≥ 85</h2>';
+            if (estudiantes_altos.length > 0) {
+                estudiantes_altos.forEach((est, index) => {
+                    html += crearTarjetaEstudiante(est, index + 1);
+                });
+            } else {
+                html += '<p>No hay estudiantes con promedio ≥ 85</p>';
+            }
+            document.getElementById('output').innerHTML = html;
+        }
+        
+        function mostrarMejor() {
+            const mejor = obtenerMejorEstudiante(estudiantes);
+            const promedio = calcularPromedio(mejor.calificaciones);
+            let html = '<h2 class="section-title">🏆 Mejor Estudiante</h2>';
+            html += `
+                <div class="student-card" style="border-left-color: #f39c12; background: #fffacd;">
+                    <div class="student-name">🥇 ${mejor.nombre}</div>
+                    <div class="student-info">
+                        <div><strong>Edad:</strong> ${mejor.edad}</div>
+                        <div><strong>Calificaciones:</strong> ${mejor.calificaciones.join(", ")}</div>
+                        <div><strong>Promedio:</strong> <span style="color: #f39c12; font-size: 18px;">${promedio}</span></div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('output').innerHTML = html;
+        }
+        
+        function mostrarEstadisticas() {
+            const total = estudiantes.length;
+            const activos = estudiantes.filter(e => e.activo).length;
+            const promedioGeneral = (
+                estudiantes.reduce((suma, est) => {
+                    return suma + parseFloat(calcularPromedio(est.calificaciones));
+                }, 0) / total
+            ).toFixed(2);
+            
+            let html = '<h2 class="section-title">📊 Estadísticas Generales</h2>';
+            html += `
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number">${total}</div>
+                        <div class="stat-label">Total de Estudiantes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${activos}</div>
+                        <div class="stat-label">Estudiantes Activos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${promedioGeneral}</div>
+                        <div class="stat-label">Promedio General</div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('output').innerHTML = html;
+        }
+        
+        function mostrarCodigo() {
+            let html = '<h2 class="section-title">💻 Código TypeScript</h2>';
+            html += `
+                <div class="code-block">
+// Interfaz - Define la estructura
+interface Estudiante {
+  nombre: string;
+  edad: number;
+  calificaciones: number[];
+  activo: boolean;
+}
+
+// Función - Calcula el promedio
+function calcularPromedio(calificaciones: number[]): number {
+  const suma = calificaciones.reduce((a, b) => a + b, 0);
+  return suma / calificaciones.length;
+}
+
+// Función - Filtra por promedio
+function obtenerEstudiantesPorPromedio(
+  estudiantes: Estudiante[], 
+  minimoPromedio: number
+): Estudiante[] {
+  return estudiantes.filter(est => {
+    const promedio = calcularPromedio(est.calificaciones);
+    return promedio >= minimoPromedio;
+  });
+}
+
+// Uso
+const promedio = calcularPromedio([85, 90, 88]); // 87.67
+                </div>
+            `;
+            document.getElementById('output').innerHTML = html;
+        }
+        
+        // Mostrar todos al cargar
+        window.addEventListener('load', mostrarTodos);
+    </script>
+</body>
+</html>

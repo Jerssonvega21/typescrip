@@ -1,0 +1,11 @@
+{
+    "name": "exposicion-typescript",
+    "version": "1.0.0",
+    "description": "Proyecto de exposici\u00f3n sobre TypeScript",
+    "main": "ejemplo.js",
+    "scripts": {
+        "start": "node ejemplo.js"
+    },
+    "author": "Grupo exposici\u00f3n",
+    "license": "MIT"
+}

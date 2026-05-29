@@ -1,0 +1,214 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                         RESUMEN: TYPESCRIPT                                    ║
+║              Tipos estáticos, Interfaces y Funciones tipadas                   ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+┌─ QUÉ ES TYPESCRIPT ──────────────────────────────────────────────────────────┐
+│                                                                               │
+│  TypeScript es JavaScript + Tipos Estáticos                                 │
+│                                                                               │
+│  • Creado por Microsoft (2012)                                              │
+│  • Se compila a JavaScript                                                  │
+│  • Atrapa errores antes de ejecutar                                         │
+│  • Mejora la calidad del código                                             │
+│                                                                               │
+│  JavaScript normal:     variable = "Juan"      (tipo desconocido)           │
+│  TypeScript:           variable: string = "Juan"  (tipo claro)              │
+│                                                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+┌─ TIPOS DE DATOS ─────────────────────────────────────────────────────────────┐
+│                                                                               │
+│  PRIMITIVOS:                                                                 │
+│  ┌──────────────┬──────────────────┬──────────────────────────────┐         │
+│  │ Tipo         │ Ejemplo          │ Uso                          │         │
+│  ├──────────────┼──────────────────┼──────────────────────────────┤         │
+│  │ string       │ "Juan"           │ Texto                        │         │
+│  │ number       │ 25, 3.14         │ Números enteros y decimales  │         │
+│  │ boolean      │ true, false      │ Verdadero/Falso              │         │
+│  │ null         │ null             │ Valor nulo                   │         │
+│  │ undefined    │ undefined        │ Sin valor definido           │         │
+│  └──────────────┴──────────────────┴──────────────────────────────┘         │
+│                                                                               │
+│  COLECCIONES:                                                                │
+│  • number[]  o  Array<number>    → [1, 2, 3]                               │
+│  • string[]  o  Array<string>    → ["a", "b", "c"]                         │
+│  • boolean[] o  Array<boolean>   → [true, false]                           │
+│                                                                               │
+│  ESPECIALES:                                                                 │
+│  • any        → Cualquier tipo (¡evitar!)                                   │
+│  • void       → No retorna nada                                              │
+│  • never      → Nunca termina/siempre error                                 │
+│  • unknown    → Tipo desconocido (más seguro que any)                       │
+│                                                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+┌─ INTERFACES ─────────────────────────────────────────────────────────────────┐
+│                                                                               │
+│  Define la forma/estructura de un objeto                                    │
+│                                                                               │
+│  interface Persona {                                                         │
+│    nombre: string;           ← Propiedad obligatoria                        │
+│    edad: number;                                                             │
+│    email?: string;           ← Propiedad opcional (?)                       │
+│    activo: boolean;                                                          │
+│  }                                                                            │
+│                                                                               │
+│  const p: Persona = {                                                        │
+│    nombre: "Juan",           ✓ Correcto: tiene todo lo necesario           │
+│    edad: 30,                                                                 │
+│    activo: true                                                              │
+│  };                                                                           │
+│                                                                               │
+│  BENEFICIOS:                                                                 │
+│  ✓ Documentación clara                                                       │
+│  ✓ Errores en compilación                                                    │
+│  ✓ Autocompletado en editor                                                  │
+│  ✓ Refactorización segura                                                    │
+│                                                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+┌─ FUNCIONES TIPADAS ──────────────────────────────────────────────────────────┐
+│                                                                               │
+│  Parámetros con tipos → Retorno con tipo                                    │
+│                                                                               │
+│  function sumar(a: number, b: number): number {                             │
+│           ↑        ↑         ↑          ↑                                    │
+│        nombre   parámetros  parámetros retorno                              │
+│                                                                               │
+│    return a + b;                                                             │
+│  }                                                                            │
+│                                                                               │
+│  EJEMPLOS:                                                                   │
+│                                                                               │
+│  // Función que retorna string                                               │
+│  function saludar(nombre: string): string {                                 │
+│    return `Hola ${nombre}`;                                                 │
+│  }                                                                            │
+│                                                                               │
+│  // Función que retorna void (nada)                                         │
+│  function mostrar(mensaje: string): void {                                  │
+│    console.log(mensaje);                                                     │
+│  }                                                                            │
+│                                                                               │
+│  // Función con parámetros opcionales                                       │
+│  function saludar(nombre: string, formal?: boolean): string {               │
+│    if (formal) {                                                             │
+│      return `Buenos días, ${nombre}`;                                       │
+│    }                                                                          │
+│    return `Hola ${nombre}`;                                                 │
+│  }                                                                            │
+│                                                                               │
+│  // Función que acepta múltiples tipos                                      │
+│  function procesar(valor: string | number): string {                        │
+│    return valor.toString();                                                 │
+│  }                                                                            │
+│                                                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+┌─ ARREGLOS TIPADOS ───────────────────────────────────────────────────────────┐
+│                                                                               │
+│  const numeros: number[] = [1, 2, 3];                                       │
+│                                                                               │
+│  MÉTODOS CON TIPOS:                                                          │
+│                                                                               │
+│  // Map: transforma cada elemento                                           │
+│  const dobles = numeros.map((n: number): number => n * 2);                 │
+│  // Resultado: [2, 4, 6]                                                    │
+│                                                                               │
+│  // Filter: selecciona elementos que cumplan condición                      │
+│  const pares = numeros.filter((n: number): boolean => n % 2 === 0);        │
+│  // Resultado: [2]                                                           │
+│                                                                               │
+│  // Reduce: combina elementos en uno solo                                    │
+│  const suma = numeros.reduce((total: number, n: number): number => {       │
+│    return total + n;                                                         │
+│  }, 0);                                                                       │
+│  // Resultado: 6                                                             │
+│                                                                               │
+│  // ForEach: itera sobre cada elemento                                      │
+│  numeros.forEach((n: number): void => {                                     │
+│    console.log(n);                                                           │
+│  });                                                                          │
+│                                                                               │
+│  // Find: encuentra el primer elemento que cumple condición                 │
+│  const primero = numeros.find((n: number): boolean => n > 2);              │
+│  // Resultado: 3                                                             │
+│                                                                               │
+│  // Some: verifica si algún elemento cumple condición                       │
+│  const hayMayor = numeros.some((n: number): boolean => n > 5);             │
+│  // Resultado: false                                                         │
+│                                                                               │
+│  // Every: verifica si todos los elementos cumplen condición                │
+│  const todosMayores = numeros.every((n: number): boolean => n > 0);        │
+│  // Resultado: true                                                          │
+│                                                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+┌─ COMPARACIÓN: JAVASCRIPT vs TYPESCRIPT ──────────────────────────────────────┐
+│                                                                               │
+│  JAVASCRIPT:                               TYPESCRIPT:                       │
+│  ──────────────────────────────────────    ──────────────────────────────   │
+│  function suma(a, b) {                     function suma(a: number,        │
+│    return a + b;                             b: number): number {          │
+│  }                                           return a + b;                 │
+│                                            }                               │
+│  suma(5, 10)         ✓                     suma(5, 10)           ✓        │
+│  suma("5", "10")     ✓ (¡Error oculto!)    suma("5", "10")       ✗        │
+│                                                                              │
+│  // El error en JS solo aparece al ejecutar                                │
+│  // El error en TS aparece al compilar (¡antes de ejecutar!)               │
+│                                                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+┌─ VENTAJAS Y DESVENTAJAS ─────────────────────────────────────────────────────┐
+│                                                                               │
+│  VENTAJAS:                                 DESVENTAJAS:                      │
+│  ✓ Errores en compilación                  ✗ Necesita compilación           │
+│  ✓ Mejor autocompletado                    ✗ Más código que escribir        │
+│  ✓ Documentación clara                     ✗ Curva de aprendizaje           │
+│  ✓ Refactorización segura                  ✗ Más tiempo inicial de setup    │
+│  ✓ Menos bugs                                                                │
+│  ✓ Código más legible                                                        │
+│  ✓ Escalabilidad en proyectos grandes                                        │
+│                                                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+┌─ ARCHIVOS EN ESTE PROYECTO ──────────────────────────────────────────────────┐
+│                                                                               │
+│  📄 ejemplo_practico.ts                                                      │
+│     → Sistema de gestión de estudiantes completo                             │
+│     → Demuestra: interfaces, funciones, arreglos, lógica                     │
+│     → Usa: filter, map, forEach, reduce                                      │
+│                                                                               │
+│  📄 ejemplos_basicos.ts                                                      │
+│     → Conceptos fundamentales paso a paso                                    │
+│     → Tipo a tipo con ejemplos                                               │
+│     → Carrito de compras como ejemplo integrador                             │
+│                                                                               │
+│  📄 GUIA_EJEMPLO.txt                                                         │
+│     → Cómo ejecutar los ejemplos                                             │
+│     → Explicación de salida esperada                                         │
+│     → Instrucciones de instalación                                           │
+│                                                                               │
+│  📄 RESUMEN.txt (este archivo)                                               │
+│     → Referencia visual de conceptos                                         │
+│     → Comparaciones y ejemplos                                               │
+│                                                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+╔════════════════════════════════════════════════════════════════════════════════╗
+║  PARA EMPEZAR:                                                                 ║
+║  1. Abre ejemplo_practico.ts para ver un proyecto completo                    ║
+║  2. Lee ejemplos_basicos.ts para entender cada concepto                       ║
+║  3. Consulta GUIA_EJEMPLO.txt para ejecutar los programas                     ║
+║  4. Practica modificando los ejemplos para afianzar lo aprendido              ║
+╚════════════════════════════════════════════════════════════════════════════════╝

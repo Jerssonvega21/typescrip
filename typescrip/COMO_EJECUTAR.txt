@@ -1,0 +1,203 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                    CÓMO EJECUTAR EL EJEMPLO - GUÍA RÁPIDA                      ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+El archivo ejemplo_practico.ts necesita ser compilado a JavaScript para ejecutarse.
+
+═════════════════════════════════════════════════════════════════════════════════
+
+📋 PASOS PARA EJECUTAR:
+
+1️⃣ INSTALAR DEPENDENCIAS (una sola vez)
+   ──────────────────────────────────────
+   
+   En tu terminal, ejecuta:
+   
+   npm install -g typescript
+   npm install -g node
+   
+   o en Linux/Mac:
+   
+   sudo npm install -g typescript
+
+2️⃣ COMPILAR EL ARCHIVO TypeScript
+   ──────────────────────────────────
+   
+   En la carpeta del proyecto, ejecuta:
+   
+   tsc ejemplo_practico.ts
+   
+   Esto genera: ejemplo_practico.js
+
+3️⃣ EJECUTAR EL PROGRAMA
+   ──────────────────────
+   
+   Ejecuta:
+   
+   node ejemplo_practico.js
+   
+   ¡Verás la salida del programa!
+
+═════════════════════════════════════════════════════════════════════════════════
+
+⚡ TODO EN UNA LÍNEA (después de instalar):
+
+   tsc ejemplo_practico.ts && node ejemplo_practico.js
+
+═════════════════════════════════════════════════════════════════════════════════
+
+📊 SALIDA ESPERADA:
+
+Cuando ejecutes el programa, verás algo como esto:
+
+═════════════════════════════════════════════════════════════════════════════════
+
+=====================================
+SISTEMA DE GESTIÓN DE ESTUDIANTES
+=====================================
+
+========== LISTADO DE ESTUDIANTES ==========
+
+1. Juan García
+   Edad: 20
+   Calificaciones: 85, 90, 88
+   Promedio: 87.67
+   Estado: Activo
+
+2. María López
+   Edad: 21
+   Calificaciones: 92, 95, 90
+   Promedio: 92.33
+   Estado: Activo
+
+3. Carlos Rodríguez
+   Edad: 22
+   Calificaciones: 78, 82, 80
+   Promedio: 80.00
+   Estado: Inactivo
+
+4. Ana Martínez
+   Edad: 20
+   Calificaciones: 88, 91, 89
+   Promedio: 89.33
+   Estado: Activo
+
+========== ESTUDIANTES CON PROMEDIO >= 85 ==========
+
+1. Juan García
+   Edad: 20
+   Calificaciones: 85, 90, 88
+   Promedio: 87.67
+   Estado: Activo
+
+2. María López
+   Edad: 21
+   Calificaciones: 92, 95, 90
+   Promedio: 92.33
+   Estado: Activo
+
+3. Ana Martínez
+   Edad: 20
+   Calificaciones: 88, 91, 89
+   Promedio: 89.33
+   Estado: Activo
+
+========== MEJOR ESTUDIANTE ==========
+Nombre: María López
+Promedio: 92.33
+======================================
+
+========== ESTADÍSTICAS GENERALES ==========
+Total de estudiantes: 4
+Estudiantes activos: 3
+Promedio general: 87.33
+===========================================
+
+═════════════════════════════════════════════════════════════════════════════════
+
+🔍 QUÉ HACE CADA PARTE:
+
+SECCIÓN 1: Listado de Estudiantes
+  → Muestra toda la información de cada estudiante
+  → Calcula el promedio de cada uno
+  → Muestra si está activo o inactivo
+
+SECCIÓN 2: Filtro por Promedio
+  → Solo muestra estudiantes con promedio >= 85
+  → Demuestra el uso de filter()
+
+SECCIÓN 3: Mejor Estudiante
+  → Encuentra al estudiante con mejor promedio
+  → Demuestra búsqueda en arreglos
+
+SECCIÓN 4: Estadísticas
+  → Total de estudiantes
+  → Cuenta de estudiantes activos
+  → Promedio general de toda la clase
+
+═════════════════════════════════════════════════════════════════════════════════
+
+🐛 SI TIENES PROBLEMAS:
+
+❌ "tsc: command not found"
+   → Node.js/TypeScript no está instalado
+   → Solución: npm install -g typescript
+
+❌ "node: command not found"
+   → Node.js no está instalado
+   → Solución: npm install -g node
+
+❌ "Error: Cannot find module"
+   → El archivo no existe o está en otra carpeta
+   → Solución: Verifica que estés en la carpeta correcta
+   → Usa: cd /ruta/a/la/carpeta
+
+❌ "SyntaxError"
+   → El archivo TypeScript no se compiló bien
+   → Solución: Asegúrate de que ejemplo_practico.ts esté intacto
+
+═════════════════════════════════════════════════════════════════════════════════
+
+✅ VERIFICAR INSTALACIÓN:
+
+Ejecuta estos comandos para verificar:
+
+tsc --version          # Debe mostrar la versión de TypeScript
+node --version         # Debe mostrar la versión de Node.js
+
+═════════════════════════════════════════════════════════════════════════════════
+
+📁 ARCHIVOS NECESARIOS:
+
+✓ ejemplo_practico.ts     ← Código TypeScript (lo tienes)
+✓ ejemplo_practico.js     ← Se genera después de compilar
+✓ Node.js                 ← Necesitas instalarlo
+✓ TypeScript              ← Necesitas instalarlo
+
+═════════════════════════════════════════════════════════════════════════════════
+
+🎯 PASOS RÁPIDOS (Windows):
+
+1. Abre PowerShell como administrador
+2. Escribe: npm install -g typescript
+3. Espera a que termine
+4. Ve a la carpeta: cd C:\ruta\a\typescrip
+5. Compila: tsc ejemplo_practico.ts
+6. Ejecuta: node ejemplo_practico.js
+7. ¡Listo! Verás la salida
+
+═════════════════════════════════════════════════════════════════════════════════
+
+🎓 ENTIENDE QUÉ SUCEDE:
+
+1. Compilación (tsc)
+   └─ Convierte TypeScript → JavaScript
+   └─ Verifica los tipos (errores si hay)
+   └─ Genera archivo .js
+
+2. Ejecución (node)
+   └─ Corre el código JavaScript
+   └─ Imprime resultados en consola
+   └─ Termina el programa
+
+═════════════════════════════════════════════════════════════════════════════════

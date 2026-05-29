@@ -1,0 +1,150 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                  EJEMPLO PRÁCTICO DE TYPESCRIPT                               ║
+║         Sistema de Gestión de Estudiantes - Interfaces, Funciones y Arreglos  ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+📁 ARCHIVOS DISPONIBLES:
+  • ejemplo_practico.ts  - Código TypeScript original (con tipos)
+  • ejemplo_practico.js  - Código JavaScript compilado (para ejecutar)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔹 CONCEPTOS DEMOSTRADOS:
+
+1. INTERFACES (Definición de tipos)
+   ────────────────────────────────
+   interface Estudiante {
+     nombre: string;
+     edad: number;
+     calificaciones: number[];
+     activo: boolean;
+   }
+   
+   ✓ Permite definir la estructura de datos
+   ✓ Ayuda a mantener código más seguro
+   ✓ Facilita encontrar errores en tiempo de compilación
+
+2. FUNCIONES CON TIPOS
+   ─────────────────────
+   function calcularPromedio(calificaciones: number[]): number {
+     const suma = calificaciones.reduce((a, b) => a + b, 0);
+     return suma / calificaciones.length;
+   }
+   
+   ✓ Los parámetros tienen tipos específicos
+   ✓ El retorno tiene tipo definido
+   ✓ El compilador verifica que uses la función correctamente
+
+3. ARREGLOS TIPADOS
+   ────────────────
+   const estudiantes: Estudiante[] = [...]
+   
+   ✓ Solo pueden contener elementos del tipo especificado
+   ✓ Los editores ofrecen mejor autocompletado
+   ✓ Errores detectados antes de ejecutar
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 FUNCIONALIDADES DEL PROGRAMA:
+
+1. listarEstudiantes(lista)
+   → Muestra información detallada de los estudiantes
+   → Calcula y muestra el promedio de cada uno
+
+2. calcularPromedio(calificaciones)
+   → Recibe un arreglo de números
+   → Retorna el promedio (número)
+
+3. obtenerEstudiantesPorPromedio(estudiantes, minimoPromedio)
+   → Filtra estudiantes con promedio mayor o igual a un valor
+   → Retorna un arreglo de estudiantes
+
+4. obtenerMejorEstudiante(estudiantes)
+   → Encuentra el estudiante con mejor promedio
+   → Retorna un estudiante o undefined
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 CÓMO EJECUTAR:
+
+OPCIÓN 1: Con Node.js instalado
+   node ejemplo_practico.js
+
+OPCIÓN 2: Con TypeScript instalado
+   tsc ejemplo_practico.ts
+   node ejemplo_practico.js
+
+OPCIÓN 3: Instalar Node.js y TypeScript
+   sudo apt update
+   sudo apt install nodejs npm
+   npm install -g typescript
+   tsc ejemplo_practico.ts
+   node ejemplo_practico.js
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📋 SALIDA ESPERADA:
+
+=====================================
+SISTEMA DE GESTIÓN DE ESTUDIANTES
+=====================================
+
+========== LISTADO DE ESTUDIANTES ==========
+
+1. Juan García
+   Edad: 20
+   Calificaciones: 85, 90, 88
+   Promedio: 87.67
+   Estado: Activo
+
+2. María López
+   Edad: 21
+   Calificaciones: 92, 95, 90
+   Promedio: 92.33
+   Estado: Activo
+
+3. Carlos Rodríguez
+   Edad: 22
+   Calificaciones: 78, 82, 80
+   Promedio: 80.00
+   Estado: Inactivo
+
+4. Ana Martínez
+   Edad: 20
+   Calificaciones: 88, 91, 89
+   Promedio: 89.33
+   Estado: Activo
+
+[... más información ...]
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 DIFERENCIAS CLAVE: TypeScript vs JavaScript
+
+TYPESCRIPT:
+✓ Tipos de datos definidos
+✓ Errores detectados antes de ejecutar
+✓ Mejor autocompletado en editores
+✓ Interfaz clara del código
+✗ Necesita compilación
+
+JAVASCRIPT:
+✓ No necesita compilación
+✓ Más flexible
+✓ Tipado dinámico
+✗ Errores en tiempo de ejecución
+✗ Menos seguro
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💡 EJEMPLOS DE VERIFICACIÓN DE TIPOS EN TYPESCRIPT:
+
+// ✓ Correcto
+const notas: number[] = [85, 90, 88];
+const promedio: number = calcularPromedio(notas);
+
+// ✗ Error en compilación (TypeScript no compila)
+const notas2: number[] = ["85", "90", "88"];  // Error: string no es number
+const promedio2: string = calcularPromedio(notas);  // Error: number no es string
+
+═══════════════════════════════════════════════════════════════════════════════
